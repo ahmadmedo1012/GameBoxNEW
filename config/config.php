@@ -60,13 +60,19 @@ require_once BASE_PATH . '/src/Utils/Settings.php';
 define('PEAKERR_API_URL', getenv('PEAKERR_API_URL') ?: 'https://mohammedstore.com/api/v2');
 define('PEAKERR_API_KEY', getenv('PEAKERR_API_KEY') ?: 'Ox1yuOnDlJWTJc1gzQBJnLZsICmCES81hPtBICuKUxAITuVQS0anOlxv9D8o');
 
-// إعدادات قاعدة البيانات - تم تحديثها ببيانات InfinityFree
-// استخدم قاعدة البيانات الحقيقية
+// إعدادات قاعدة البيانات - تحسين للاستقرار والأداء
 define('DB_HOST', 'sql100.infinityfree.com');
-define('DB_PORT', '3306');
+define('DB_PORT', 3306);
 define('DB_NAME', 'if0_39751309_da3bool');
 define('DB_USER', 'if0_39751309');
 define('DB_PASS', 'jcLCAdbRmjLE38');
+
+// إعدادات إضافية لتحسين الاتصال
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATION', 'utf8mb4_unicode_ci');
+define('DB_TIMEOUT', 30);
+define('DB_RETRY_ATTEMPTS', 3);
+define('DB_RETRY_DELAY', 1000000); // 1 second in microseconds
 
 // تعطيل قاعدة البيانات البديلة - استخدام MySQL فقط
 define('USE_BACKUP_DB', false);

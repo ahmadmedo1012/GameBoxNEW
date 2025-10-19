@@ -29,6 +29,17 @@ Auth::startSession();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+    <!-- Performance Headers -->
+    <meta http-equiv="Cache-Control" content="public, max-age=3600">
+    <meta http-equiv="Expires" content="<?php echo gmdate('D, d M Y H:i:s T', time() + 3600); ?>">
     <title><?php echo isset($pageTitle) ? $pageTitle . ' - ' . APP_NAME : APP_NAME; ?></title>
     <meta name="description" content="<?php echo isset($pageDescription) ? htmlspecialchars($pageDescription) : 'منصة شاملة لخدمات وسائل التواصل الاجتماعي والألعاب - متابعين، إعجابات، مشاهدات، عملات الألعاب وأكثر'; ?>">
     <!-- Canonical URL - Clean URL without query strings for SEO -->
@@ -92,6 +103,81 @@ Auth::startSession();
         <meta name="keywords" content="<?php echo htmlspecialchars($pageKeywords); ?>">
     <?php endif; ?>
 
+    <!-- Critical CSS - Inline for faster loading -->
+    <style>
+        /* Critical above-the-fold styles */
+        :root {
+            --gold-500: #d4a745;
+            --blue-500: #1a3c8c;
+            --neutral-900: #171717;
+            --neutral-100: #f5f5f5;
+            --text-primary: var(--neutral-900);
+            --bg-primary: var(--neutral-100);
+            --space-4: 1rem;
+            --radius-md: 0.75rem;
+            --shadow-sm: 0 2px 4px rgba(26, 60, 140, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #f3f4f6;
+            --bg-primary: #0a0a0a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--gold-500) 0%, var(--blue-500) 100%);
+            border-radius: 1.25rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-500), #e4b755);
+            color: #1a1a1a;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 167, 69, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 0.75rem; }
+            .hero { padding: 2rem 1rem; }
+        }
+    </style>
+
     <!-- Unified Design System - Global Stylesheet -->
     <link rel="stylesheet" href="<?php echo asset_url('assets/css/global.css'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/css/global.css'); ?>">
 
@@ -101,25 +187,29 @@ Auth::startSession();
     <?php if (basename($_SERVER['PHP_SELF']) === 'catalog.php'): ?>
     <!-- Catalog-specific styles -->
     <link rel="stylesheet" href="<?php echo asset_url('assets/css/catalog.css'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/css/catalog.css'); ?>">
-    <!-- Catalog JavaScript -->
-    <script src="<?php echo asset_url('assets/js/catalog.js'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/js/catalog.js'); ?>" defer></script>
     <?php endif; ?>
 
     <!-- DNS prefetch for external domains -->
     <link rel="dns-prefetch" href="https://wa.me">
+    <link rel="dns-prefetch" href="https://t.me">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
     <!-- Preconnect to external domains -->
-
-    <!-- Prefetch non-critical assets -->
-    <link rel="prefetch" href="<?php echo asset_url('assets/js/main.min.js'); ?>">
-    <link rel="prefetch" href="<?php echo asset_url('assets/js/core.min.js'); ?>">
+    <link rel="preconnect" href="https://wa.me" crossorigin>
+    <link rel="preconnect" href="https://t.me" crossorigin>
 
     <!-- Prefetch likely next page resources -->
     <link rel="prefetch" href="/catalog.php">
     <link rel="prefetch" href="/auth/login.php">
+    <link rel="prefetch" href="/account/">
 
     <!-- Critical JS (navigation, theme) - defer for non-blocking -->
     <script src="<?php echo asset_url('assets/js/app.min.js'); ?>" defer></script>
+
+    <?php if (basename($_SERVER['PHP_SELF']) === 'catalog.php'): ?>
+    <!-- Catalog JavaScript -->
+    <script src="<?php echo asset_url('assets/js/catalog.js'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/js/catalog.js'); ?>" defer></script>
+    <?php endif; ?>
 
     <!-- Theme initialization -->
     <script>
