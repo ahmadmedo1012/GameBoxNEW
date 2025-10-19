@@ -1,0 +1,18 @@
+# GameBox API Log File
+# This file contains API request and response logs
+# Format: [timestamp] REQ={request} INFO={info} RESP={response}
+# Created: 2024-12-19
+
+[2024-12-19T20:00:00+00:00]
+REQ={"key":"***","action":"services"}
+INFO={"http_code":200,"total_time":1.234}
+RESP={"ok":true,"services":[]}
+---
+
+[2024-12-19T20:00:01+00:00]
+REQ={"key":"***","action":"balance"}
+INFO={"http_code":200,"total_time":0.567}
+RESP={"ok":true,"balance":"100.00"}
+---
+
+

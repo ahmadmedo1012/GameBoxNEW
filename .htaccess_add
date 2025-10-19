@@ -1,0 +1,4 @@
+# منع أخطاء favicon
+<Files "favicon.ico">
+    ErrorDocument 404 "data:image/x-icon;base64,iVBORw0KGgo="
+</Files>

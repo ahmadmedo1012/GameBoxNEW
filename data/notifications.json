@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "order_id": null,
+        "type": "system",
+        "title": "مرحباً بك",
+        "message": "تم إنشاء قاعدة البيانات التجريبية بنجاح",
+        "is_read": false,
+        "created_at": "2025-10-15 02:22:23"
+    },
+    {
+        "user_id": 1,
+        "order_id": 180679877,
+        "type": "order_status",
+        "title": "تم إنشاء طلب جديد",
+        "message": "تم إنشاء طلبك #180679877 بنجاح وهو الآن في حالة الانتظار",
+        "data": "{\"order_id\":180679877,\"status\":\"pending\"}",
+        "id": 2,
+        "created_at": "2025-10-15 02:24:32"
+    },
+    {
+        "user_id": 1,
+        "order_id": null,
+        "type": "system",
+        "title": "اختبار نظام الإشعارات",
+        "message": "تم اختبار نظام الإشعارات بنجاح في 2025-10-15 02:30:24",
+        "data": "{\"test\":true,\"timestamp\":1760488224}",
+        "id": 3,
+        "created_at": "2025-10-15 02:30:24"
+    }
+]

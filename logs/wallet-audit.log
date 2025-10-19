@@ -1,0 +1,10 @@
+# GameBox Wallet Audit Log File
+# This file contains wallet transaction audit logs
+# Format: [timestamp] ACTION: details
+# Created: 2024-12-19
+
+[2024-12-19 20:00:00] WALLET_CREATED: User #1 wallet initialized with balance 0.00 LYD
+[2024-12-19 20:00:01] WALLET_TOPUP_REQUEST: User #1 requested topup of 50.00 LYD via libyana
+[2024-12-19 20:00:02] WALLET_TOPUP_APPROVED: Admin approved topup request #1 for user #1
+[2024-12-19 20:00:03] WALLET_BALANCE_UPDATED: User #1 balance updated to 50.00 LYD
+

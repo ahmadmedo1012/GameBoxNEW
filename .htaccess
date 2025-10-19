@@ -1,0 +1,185 @@
+# Enable PHP error logging
+php_flag display_errors Off
+php_flag log_errors On
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Custom Error Pages (Optional - uncomment if you have custom error pages)
+# ErrorDocument 404 /error.php?code=404
+# ErrorDocument 500 /error.php?code=500
+
+# ============================================
+# SEO Friendly URLs (URL Rewriting)
+# ============================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Force HTTPS (uncomment if you have SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Remove trailing slashes (except for directories)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+    
+    # ===== Catalog Platform URLs =====
+    # /catalog/instagram → /catalog.php?platform=instagram
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^catalog/([a-zA-Z0-9_-]+)/?$ catalog.php?platform=$1 [L,QSA]
+    
+    # /catalog/instagram/followers → /catalog.php?platform=instagram&type=followers
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^catalog/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)/?$ catalog.php?platform=$1&type=$2 [L,QSA]
+    
+    # ===== Service Details URLs =====
+    # /service/123 → /service.php?id=123
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^service/([0-9]+)/?$ service.php?id=$1 [L,QSA]
+    
+    # /service/123/order → /service.php?id=123&action=order
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^service/([0-9]+)/order/?$ service.php?id=$1&action=order [L,QSA]
+    
+    # Order tracking removed - users can view orders in /my-orders
+    
+    # ===== Account URLs =====
+    # /my-orders → /account/orders.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^my-orders/?$ account/orders.php [L,QSA]
+    
+    # /my-profile → /account/profile.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^my-profile/?$ account/profile.php [L,QSA]
+    
+    # /my-wallet → /wallet/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^my-wallet/?$ wallet/index.php [L,QSA]
+    
+    # ===== Authentication URLs =====
+    # /login → /auth/login.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^login/?$ auth/login.php [L,QSA]
+    
+    # /register → /auth/register.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^register/?$ auth/register.php [L,QSA]
+    
+    # /logout → /auth/logout.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^logout/?$ auth/logout.php [L,QSA]
+    
+    # ===== Static Pages URLs =====
+    # /leaderboard → /leaderboard.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^leaderboard/?$ leaderboard.php [L,QSA]
+    
+    # Maintenance Mode Check - uncomment to enable
+    # RewriteCond %{REQUEST_URI} !^/maintenance\.php$
+    # RewriteCond %{REQUEST_URI} !^/admin/
+    # RewriteCond %{REMOTE_ADDR} !^123\.456\.789\.000$
+    # RewriteRule ^(.*)$ /maintenance.php [R=503,L]
+</IfModule>
+
+# ============================================
+# Compression (Gzip/Deflate)
+# Reduces response size by 60-80%
+# ============================================
+<IfModule mod_deflate.c>
+    # Compress HTML, CSS, JavaScript, Text, XML and fonts
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/atom+xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/woff
+    AddOutputFilterByType DEFLATE font/woff2
+    
+    # Remove browser bugs (only needed for really old browsers)
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+    Header append Vary User-Agent
+</IfModule>
+
+# ============================================
+# Cache Static Assets (CSS/JS/Images)
+# Improved Browser Caching for Performance
+# ============================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images - Long cache (1 month)
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # CSS/JS - Medium cache (1 week for regular, 1 month for minified)
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 week"
+    ExpiresByType text/css "access plus 1 week"
+    
+    # Minified files - Longer cache (1 month)
+    <FilesMatch "\.(min\.css|min\.js)$">
+        ExpiresDefault "access plus 1 month"
+    </FilesMatch>
+    
+    # Other assets
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    
+    # Default fallback
+    ExpiresDefault "access plus 1 day"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "\.(sql|log|env|json|bak|backup)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to development/test files (if any remain)
+<FilesMatch "^(test_|database_|.*_fix.*|.*_backup.*|.*_old.*)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect config directory
+<DirectoryMatch "^.*/config">
+    Order allow,deny
+    Deny from all
+</DirectoryMatch>

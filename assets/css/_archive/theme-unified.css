@@ -1,0 +1,379 @@
+/* ===================================================================
+   Unified Theme - Gold, White, Royal Blue
+   نظام الألوان الموحد - ذهبي، أبيض، أزرق ملكي
+   =================================================================== */
+
+:root {
+    /* ===== Primary Colors - الألوان الأساسية ===== */
+    --royal-blue: #1a3c8c;
+    --royal-blue-light: #2a4d9d;
+    --royal-blue-dark: #0f2557;
+    
+    --gold: #d4a745;
+    --gold-light: #e4b755;
+    --gold-dark: #c49735;
+    
+    --white: #ffffff;
+    --off-white: #f8f9fa;
+    
+    /* ===== Text Colors - ألوان النصوص ===== */
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --text-on-dark: #ffffff;
+    --text-on-gold: #1a1a1a;
+    --text-on-blue: #ffffff;
+    
+    /* ===== Background Colors - ألوان الخلفيات ===== */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #f3f4f6;
+    
+    /* ===== Card & Component Colors ===== */
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --card-shadow: 0 2px 8px rgba(26, 60, 140, 0.08);
+    --card-shadow-hover: 0 8px 24px rgba(26, 60, 140, 0.15);
+    
+    /* ===== Status Colors - ألوان الحالات ===== */
+    --status-pending: #d4a745;
+    --status-processing: #1a3c8c;
+    --status-completed: #10b981;
+    --status-partial: #8b5cf6;
+    --status-cancelled: #ef4444;
+    --status-failed: #dc2626;
+    
+    /* ===== Gradients - التدرجات ===== */
+    --gradient-primary: linear-gradient(135deg, #1a3c8c 0%, #2a4d9d 100%);
+    --gradient-gold: linear-gradient(135deg, #d4a745 0%, #e4b755 100%);
+    --gradient-royal: linear-gradient(135deg, #0f2557 0%, #1a3c8c 50%, #2a4d9d 100%);
+    
+    /* ===== Border & Dividers ===== */
+    --border-color: #e5e7eb;
+    --border-light: #f0f0f0;
+    --divider: #e5e7eb;
+    
+    /* ===== Shadows ===== */
+    --shadow-sm: 0 1px 3px rgba(26, 60, 140, 0.08);
+    --shadow-md: 0 4px 12px rgba(26, 60, 140, 0.12);
+    --shadow-lg: 0 8px 24px rgba(26, 60, 140, 0.15);
+    --shadow-xl: 0 12px 32px rgba(26, 60, 140, 0.2);
+    
+    /* ===== Border Radius ===== */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+    
+    /* ===== Spacing ===== */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* ===== Typography ===== */
+    --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    /* ===== Transitions ===== */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.35s ease;
+}
+
+/* ===== Dark Mode ===== */
+[data-theme="dark"] {
+    --royal-blue: #4a6bc5;
+    --royal-blue-light: #5a7bd5;
+    --royal-blue-dark: #3a5bb5;
+    
+    --gold: #e4b755;
+    --gold-light: #f4c765;
+    --gold-dark: #d4a745;
+    
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    
+    --card-bg: #1f2937;
+    --card-border: #374151;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+    
+    --border-color: #374151;
+    --border-light: #4b5563;
+    --divider: #374151;
+}
+
+/* ===== Global Styles ===== */
+* {
+    transition: background-color var(--transition-normal),
+                color var(--transition-normal),
+                border-color var(--transition-normal);
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+}
+
+/* ===== Buttons - الأزرار ===== */
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--text-on-blue);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-gold {
+    background: var(--gradient-gold);
+    color: var(--text-on-gold);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--royal-blue);
+    border: 2px solid var(--royal-blue);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-bold);
+    transition: all var(--transition-normal);
+}
+
+.btn-outline:hover {
+    background: var(--royal-blue);
+    color: var(--text-on-blue);
+}
+
+/* ===== Cards - البطاقات ===== */
+.card-unified {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--card-border);
+    transition: all var(--transition-normal);
+}
+
+.card-unified:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-gold-accent {
+    border-right: 4px solid var(--gold);
+}
+
+.card-blue-accent {
+    border-right: 4px solid var(--royal-blue);
+}
+
+/* ===== Hero Section ===== */
+.hero-unified {
+    background: var(--gradient-royal);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    text-align: center;
+    color: var(--text-on-blue);
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-unified::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.hero-unified > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Stats Cards ===== */
+.stat-card-unified {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-normal);
+}
+
+.stat-card-unified:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.stat-value-unified {
+    font-size: 2rem;
+    font-weight: var(--font-weight-extrabold);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label-unified {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Status Badges ===== */
+.badge-pending {
+    background: rgba(212, 167, 69, 0.1);
+    color: var(--status-pending);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.badge-processing {
+    background: rgba(26, 60, 140, 0.1);
+    color: var(--status-processing);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.badge-completed {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--status-completed);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar-unified {
+    height: 8px;
+    background: var(--border-color);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill-unified {
+    height: 100%;
+    background: linear-gradient(90deg, var(--royal-blue), var(--gold));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+    position: relative;
+}
+
+.progress-fill-unified::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ===== Links ===== */
+.link-primary {
+    color: var(--royal-blue);
+    text-decoration: none;
+    font-weight: var(--font-weight-semibold);
+    transition: color var(--transition-fast);
+}
+
+.link-primary:hover {
+    color: var(--royal-blue-light);
+}
+
+.link-gold {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: var(--font-weight-semibold);
+    transition: color var(--transition-fast);
+}
+
+.link-gold:hover {
+    color: var(--gold-light);
+}
+
+/* ===== Utility Classes ===== */
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.text-royal-blue {
+    color: var(--royal-blue) !important;
+}
+
+.bg-gold {
+    background: var(--gold) !important;
+}
+
+.bg-royal-blue {
+    background: var(--royal-blue) !important;
+}
+
+.gradient-gold {
+    background: var(--gradient-gold) !important;
+}
+
+.gradient-royal {
+    background: var(--gradient-royal) !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .hero-unified {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .stat-value-unified {
+        font-size: 1.5rem;
+    }
+}
+
+

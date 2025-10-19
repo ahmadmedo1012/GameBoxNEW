@@ -1,0 +1,64 @@
+# GameBox Application Log File
+# This file contains general application logs
+# Format: [timestamp] [LEVEL] message {context}
+# Created: 2024-12-19
+
+[2024-12-19 20:00:00] [INFO] Application started successfully
+[2024-12-19 20:00:01] [INFO] Database connection established
+[2024-12-19 20:00:02] [INFO] User session started {"user_id":1,"ip":"127.0.0.1"}
+[2024-12-19 20:00:03] [INFO] Services cache updated {"count":150}
+
+[2025-10-12 23:38:35] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-12 23:39:30] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:40:03] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:40:31] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:41:59] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:42:57] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:43:09] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:43:28] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:43:59] [ERROR] فشل في الاتصال بقاعدة البيانات البديلة {"error":"could not find driver"}
+[2025-10-12 23:43:59] [ERROR] فشل في إنشاء قاعدة بيانات SQLite {"error":"could not find driver"}
+[2025-10-12 23:43:59] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:44:24] [ERROR] فشل في الاتصال بقاعدة البيانات البديلة {"error":"could not find driver"}
+[2025-10-12 23:44:24] [ERROR] فشل في إنشاء قاعدة بيانات SQLite {"error":"could not find driver"}
+[2025-10-12 23:44:24] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'root'@'localhost'","host":"localhost","database":"gamebox_db","user":"root"}
+[2025-10-12 23:44:45] [ERROR] فشل في الاتصال بقاعدة البيانات البديلة {"error":"could not find driver"}
+[2025-10-12 23:44:45] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"فشل في الاتصال بقاعدة البيانات البديلة: could not find driver","backup_file":"\/home\/gamebox\/Desktop\/19_10_2025\/htdocs\/gamebox_backup.db","sqlite_file":"\/home\/gamebox\/Desktop\/19_10_2025\/htdocs\/gamebox.db"}
+[2025-10-12 23:45:48] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user 'debian-sys-maint'@'localhost' (using password: YES)","host":"localhost","database":"gamebox_db","user":"debian-sys-maint"}
+[2025-10-12 23:46:07] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"Access denied for user ''@'localhost' (using password: NO)","host":"localhost","database":"gamebox_db","user":""}
+[2025-10-13 00:02:50] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:21:18] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:29:19] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:31:04] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:40:17] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:42:03] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:49:57] [ERROR] فشل في الاتصال بقاعدة البيانات البديلة {"error":"could not find driver"}
+[2025-10-13 00:49:57] [ERROR] فشل في إنشاء قاعدة بيانات SQLite {"error":"could not find driver"}
+[2025-10-13 00:49:57] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 00:52:16] [ERROR] فشل في الاتصال بقاعدة البيانات البديلة {"error":"could not find driver"}
+[2025-10-13 00:52:16] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"فشل في الاتصال بقاعدة البيانات البديلة: could not find driver","backup_file":"\/home\/gamebox\/Desktop\/19_10_2025\/htdocs\/gamebox_manual.db","sqlite_file":"\/home\/gamebox\/Desktop\/19_10_2025\/htdocs\/gamebox.db"}
+[2025-10-13 04:51:27] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 04:51:27] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 17:57:52] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 18:11:42] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 18:11:42] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-13 19:36:51] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-14 01:54:54] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-14 19:38:38] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-14 19:38:55] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-14 19:39:05] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 01:53:11] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 01:53:24] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 02:01:22] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 02:05:34] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 02:14:45] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 02:21:04] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-15 02:24:32] [INFO] تم إنشاء إشعار جديد {"user_id":1,"type":"order_status","order_id":180679877}
+[2025-10-15 02:30:24] [INFO] تم إنشاء إشعار جديد {"user_id":1,"type":"system","order_id":null}
+[2025-10-15 19:41:07] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-18 03:21:28] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-18 04:50:12] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-19 03:00:25] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-19 03:00:25] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-19 03:00:42] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}
+[2025-10-19 03:00:42] [ERROR] فشل الاتصال بقاعدة البيانات {"error":"php_network_getaddresses: getaddrinfo for sql100.infinityfree.com failed: No address associated with hostname","host":"sql100.infinityfree.com","database":"if0_39751309_da3bool","user":"if0_39751309"}

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    
+    <!-- Homepage -->
+    <url>
+        <loc>https://gamebox.free.nf/</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+    
+    <!-- Catalog Page -->
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- Leaderboard Page -->
+    <url>
+        <loc>https://gamebox.free.nf/leaderboard.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Authentication Pages -->
+    <url>
+        <loc>https://gamebox.free.nf/auth/login.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/auth/register.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <!-- User Account Pages -->
+    <url>
+        <loc>https://gamebox.free.nf/account/</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/account/orders.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/account/profile.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/wallet/</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/wallet/topup.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Social Media Platforms -->
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=tiktok</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=instagram</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=facebook</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=youtube</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=snapchat</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=twitter</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/catalog.php?platform=telegram</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Service-specific Pages -->
+    <url>
+        <loc>https://gamebox.free.nf/service.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://gamebox.free.nf/order.php</loc>
+        <lastmod>2025-10-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+</urlset>

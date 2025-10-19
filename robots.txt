@@ -1,0 +1,90 @@
+# robots.txt for GameBox - gamebox.free.nf
+# Last Updated: 2025-10-18
+# Purpose: Guide search engines to index public pages while protecting private areas
+
+User-agent: *
+
+# Allow all public pages by default
+Allow: /
+Allow: /catalog.php
+Allow: /leaderboard.php
+Allow: /service.php
+
+# Allow static assets for proper page rendering
+Allow: /assets/
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/svg/
+Allow: /assets/images/
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.svg$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.gif$
+Allow: /*.webp$
+Allow: /*.ico$
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /admin
+Disallow: /_maintenance_scripts/
+
+# Disallow user private areas  
+Disallow: /account/
+Disallow: /wallet/
+Disallow: /wallet
+
+# Disallow authentication and processing pages
+Disallow: /auth/
+Disallow: /order.php
+Disallow: /track.php
+Disallow: /api/
+
+# Disallow sensitive files and directories
+Disallow: /logs/
+Disallow: /config/
+Disallow: /src/
+Disallow: /database/
+Disallow: /data/
+Disallow: /cache/
+Disallow: /temp/
+Disallow: /*.log$
+Disallow: /*.sql$
+Disallow: /*.bak$
+Disallow: /*.db$
+Disallow: /.git/
+Disallow: /.vscode/
+Disallow: /.cursor/
+
+# Disallow search result pages with parameters to avoid duplicate content
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*page=
+
+# Allow specific search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Block bad bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap location
+Sitemap: https://gamebox.free.nf/sitemap.xml

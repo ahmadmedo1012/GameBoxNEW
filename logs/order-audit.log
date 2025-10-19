@@ -1,0 +1,10 @@
+# GameBox Order Audit Log File
+# This file contains order processing audit logs
+# Format: [timestamp] ACTION: details
+# Created: 2024-12-19
+
+[2024-12-19 20:00:00] ORDER_CREATED: Order #1 created for user #1, service #5, quantity 1000
+[2024-12-19 20:00:01] ORDER_STATUS_UPDATED: Order #1 status changed from pending to processing
+[2024-12-19 20:00:02] ORDER_COMPLETED: Order #1 completed successfully, delivered 1000 units
+[2024-12-19 20:00:03] ORDER_REFUNDED: Order #2 refunded due to service failure
+

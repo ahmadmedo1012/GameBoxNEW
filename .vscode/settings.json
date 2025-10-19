@@ -1,0 +1,6 @@
+{
+    "markdown.validate.enabled": true,
+    "editor.tabCompletion": "on",
+    "diffEditor.codeLens": true,
+    "MutableAI.upsell": true
+}
