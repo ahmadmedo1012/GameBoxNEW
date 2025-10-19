@@ -1,19 +1,14 @@
 -- ===================================================
 -- GameBox - نظام إدارة خدمات التواصل الاجتماعي
 -- ملف SQL شامل ونهائي - بدون تكرارات
--- تم الإنشاء: 2025-10-17
--- الإصدار: 2.0
+-- تم الإنشاء: 2025-10-18
+-- الإصدار: 3.0 - محسن ومنظم
 -- ===================================================
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
 
 -- ===================================================
 -- قاعدة البيانات: gamebox_db
@@ -63,7 +58,8 @@ CREATE TABLE `users` (
   UNIQUE KEY `unique_email` (`email`),
   KEY `idx_phone` (`phone`),
   KEY `idx_role` (`role`),
-  KEY `idx_active` (`is_active`)
+  KEY `idx_active` (`is_active`),
+  KEY `idx_created` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ===================================================
@@ -118,6 +114,7 @@ CREATE TABLE `wallets` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_user_wallet` (`user_id`),
   KEY `idx_balance` (`balance`),
+  KEY `idx_active` (`is_active`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -144,6 +141,8 @@ CREATE TABLE `wallet_transactions` (
   KEY `idx_type` (`type`),
   KEY `idx_status` (`status`),
   KEY `idx_created` (`created_at`),
+  KEY `idx_user_type` (`user_id`, `type`),
+  KEY `idx_status_created` (`status`, `created_at`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -165,7 +164,8 @@ CREATE TABLE `providers` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `unique_slug` (`slug`),
-  KEY `idx_active` (`is_active`)
+  KEY `idx_active` (`is_active`),
+  KEY `idx_primary` (`is_primary`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ===================================================
@@ -199,7 +199,9 @@ CREATE TABLE `services_cache` (
   KEY `idx_provider` (`provider`),
   KEY `idx_active` (`is_active`),
   KEY `idx_rate` (`rate`),
-  KEY `idx_orders` (`orders_count`)
+  KEY `idx_orders` (`orders_count`),
+  KEY `idx_category_type` (`category`, `type`),
+  KEY `idx_provider_active` (`provider`, `is_active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ===================================================
@@ -215,6 +217,7 @@ CREATE TABLE `orders` (
   `username` VARCHAR(255) DEFAULT NULL,
   `status` VARCHAR(50) DEFAULT 'pending',
   `price_lyd` DECIMAL(12,2) DEFAULT 0.00,
+  `charge` DECIMAL(10,4) DEFAULT 0.00 COMMENT 'Provider charge in USD',
   `notes` TEXT DEFAULT NULL,
   `provider` VARCHAR(50) DEFAULT NULL,
   `start_count` INT(11) DEFAULT 0,
@@ -227,6 +230,10 @@ CREATE TABLE `orders` (
   KEY `idx_status` (`status`),
   KEY `idx_external` (`external_order_id`),
   KEY `idx_created` (`created_at`),
+  KEY `idx_user_status` (`user_id`, `status`),
+  KEY `idx_service_status` (`service_id`, `status`),
+  KEY `idx_created_status` (`created_at`, `status`),
+  KEY `idx_external_order_id` (`external_order_id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL,
   FOREIGN KEY (`service_id`) REFERENCES `services_cache`(`id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -267,7 +274,9 @@ CREATE TABLE `notifications` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_active` (`is_active`),
-  KEY `idx_dates` (`start_date`, `end_date`)
+  KEY `idx_dates` (`start_date`, `end_date`),
+  KEY `idx_priority` (`priority`),
+  KEY `idx_type` (`type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ===================================================
@@ -278,6 +287,7 @@ CREATE TABLE `notification_stats` (
   `notification_id` INT(11) NOT NULL,
   `total_views` INT(11) DEFAULT 0,
   `unique_views` INT(11) DEFAULT 0,
+  `total_dismissals` INT(11) DEFAULT 0,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -298,6 +308,7 @@ CREATE TABLE `notification_views` (
   PRIMARY KEY (`id`),
   KEY `idx_notification` (`notification_id`),
   KEY `idx_user` (`user_id`),
+  KEY `idx_viewed` (`viewed_at`),
   FOREIGN KEY (`notification_id`) REFERENCES `notifications`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -319,6 +330,7 @@ CREATE TABLE `monthly_rewards` (
   UNIQUE KEY `unique_user_month` (`user_id`, `month`),
   KEY `idx_month` (`month`),
   KEY `idx_status` (`status`),
+  KEY `idx_rank` (`rank`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -338,6 +350,7 @@ CREATE TABLE `activity_log` (
   KEY `idx_user` (`user_id`),
   KEY `idx_action` (`action`),
   KEY `idx_created` (`created_at`),
+  KEY `idx_user_action` (`user_id`, `action`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -446,22 +459,3 @@ INSERT INTO `providers` (`name`, `slug`, `api_url`, `is_active`, `is_primary`, `
 ('Peakerr', 'peakerr', 'https://peakerr.com/api/v2', 1, 1, 'USD');
 
 COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
--- ===================================================
--- ملاحظات مهمة:
--- ===================================================
--- 1. هذا الملف يحتوي على بنية قاعدة البيانات الكاملة
--- 2. جميع الجداول تستخدم InnoDB للدعم الكامل للـ FOREIGN KEYS
--- 3. تم إضافة INDEXES لتحسين الأداء
--- 4. تم إزالة جميع التكرارات
--- 5. استخدم هذا الملف لإنشاء قاعدة بيانات جديدة
--- 6. تأكد من تحديث بيانات API KEY في جدول providers
--- 7. تأكد من تحديث الإعدادات في system_settings حسب الحاجة
--- ===================================================
-
-
-
