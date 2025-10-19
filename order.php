@@ -326,8 +326,16 @@ if (count($attempts) >= $maxAttempts) {
     exit;
 }
 
-// Record this attempt
-$_SESSION['rate_limits'][$rateLimitKey][] = $currentTime;
+        // Record this attempt
+        $_SESSION['rate_limits'][$rateLimitKey][] = $currentTime;
+
+        // Log the attempt for security monitoring
+        Logger::info('Order submission attempt', [
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown',
+            'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'unknown',
+            'session_id' => session_id(),
+            'order_mode' => $isMultipleOrders ? 'multiple' : 'single'
+        ]);
 
         // التحقق من CSRF token
         try {

@@ -1,22 +1,32 @@
 /**
  * ============================================================================
- * GAMEBOX UNIFIED DESIGN SYSTEM v2.0
+ * GAMEBOX UNIFIED DESIGN SYSTEM v3.0 - OPTIMIZED & ENHANCED
  * ============================================================================
- * 
+ *
  * Complete, unified stylesheet for consistent design across all pages.
  * Mobile-first, RTL-compatible, with full dark mode support.
- * 
+ * Optimized for performance, accessibility, and maintainability.
+ *
  * TABLE OF CONTENTS:
  * 1. Design Tokens (CSS Variables)
  * 2. CSS Reset & Normalize
  * 3. Base Element Styles
  * 4. Typography
- * 5. Components (Buttons, Cards, Forms, Badges, Alerts, Modals)
- * 6. Layout Utilities
- * 7. Spacing Utilities
- * 8. Responsive Design
- * 9. Dark Mode
- * 10. Animations
+ * 5. Layout Components
+ * 6. Button Components
+ * 7. Card Components
+ * 8. Form Components
+ * 9. Badge Components
+ * 10. Alert Components
+ * 11. Modal Components
+ * 12. Hero Section
+ * 13. Utility Classes
+ * 14. Animations & Keyframes
+ * 15. Responsive Design
+ * 16. Dark Mode Support
+ * 17. Accessibility Enhancements
+ * 18. Print Styles
+ * 19. Performance Optimizations
  */
 
 

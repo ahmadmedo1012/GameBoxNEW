@@ -24,19 +24,22 @@
                     <li><a href="/" class="nav-link">الرئيسية</a></li>
                     <li><a href="/catalog.php" class="nav-link">جميع الخدمات</a></li>
                     <li><a href="/leaderboard.php" class="nav-link">🏆 لوحة المتصدرين</a></li>
-                    <ul role="list">
-                        <li><a href="https://wa.me/218912345678" target="_blank" rel="noopener" class="nav-link whatsapp-link" aria-label="تواصل معنا عبر واتساب (يفتح في نافذة جديدة)">📱 واتساب</a></li>
-                        <li>
-                            <hr class="sidebar-divider" role="separator">
-                        </li>
-                        <li>
-                            <button class="theme-toggle-mobile" id="theme-toggle-mobile" data-theme-toggle aria-label="تبديل بين الوضع المظلم والفاتح">
-                                <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
-                                <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
-                                <span class="theme-text">تبديل الوضع</span>
-                            </button>
-                        </li>
-                    </ul>
+                    <li role="separator" aria-hidden="true">
+                        <hr class="sidebar-divider">
+                    </li>
+                    <li>
+                        <a href="https://wa.me/218912345678" target="_blank" rel="noopener" class="nav-link whatsapp-link" aria-label="تواصل معنا عبر واتساب">
+                            <span class="nav-icon">📱</span>
+                            واتساب
+                        </a>
+                    </li>
+                    <li>
+                        <button class="theme-toggle-mobile" id="theme-toggle-mobile" data-theme-toggle aria-label="تبديل الثيم">
+                            <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
+                            <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+                            <span class="theme-text">تبديل الوضع</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>

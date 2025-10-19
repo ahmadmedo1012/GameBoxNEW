@@ -6,11 +6,34 @@ require_once __DIR__ . '/logger.php';
 
 class Database {
     private static $connection = null;
-    
+    private static $connectionAttempts = 0;
+    private static $lastConnectionTime = 0;
+
     public static function connect() {
+        // Reconnect if connection is stale (older than 5 minutes)
+        if (self::$connection !== null &&
+            (time() - self::$lastConnectionTime) > 300 &&
+            !self::isConnectionAlive()) {
+            self::disconnect();
+        }
+
         if (self::$connection === null) {
+            self::$connectionAttempts = 0;
+            self::establishConnection();
+        }
+
+        return self::$connection;
+    }
+
+    private static function establishConnection() {
+        $maxAttempts = defined('DB_RETRY_ATTEMPTS') ? DB_RETRY_ATTEMPTS : 3;
+        $retryDelay = defined('DB_RETRY_DELAY') ? DB_RETRY_DELAY : 1000000; // 1 second
+
+        while (self::$connectionAttempts < $maxAttempts) {
             try {
-                // الاتصال بقاعدة البيانات MySQL مباشرة
+                self::$connectionAttempts++;
+
+                // الاتصال بقاعدة البيانات MySQL مع timeout
                 self::$connection = new mysqli(
                     DB_HOST,
                     DB_USER,
@@ -19,35 +42,87 @@ class Database {
                     DB_PORT
                 );
 
-                if (self::$connection->connect_error) {
-                    Logger::error('فشل في الاتصال بقاعدة البيانات', [
-                        'error' => self::$connection->connect_error,
-                        'host' => DB_HOST,
-                        'database' => DB_NAME
-                    ]);
-                    throw new Exception('فشل في الاتصال بقاعدة البيانات: ' . self::$connection->connect_error);
+                // تعيين timeout
+                if (defined('DB_TIMEOUT')) {
+                    self::$connection->options(MYSQLI_OPT_CONNECT_TIMEOUT, DB_TIMEOUT);
                 }
 
-                self::$connection->set_charset('utf8mb4');
+                if (self::$connection->connect_error) {
+                    $errorDetails = [
+                        'error' => self::$connection->connect_error,
+                        'host' => DB_HOST,
+                        'database' => DB_NAME,
+                        'user' => DB_USER,
+                        'attempt' => self::$connectionAttempts,
+                        'max_attempts' => $maxAttempts
+                    ];
+
+                    Logger::error('فشل في الاتصال بقاعدة البيانات', $errorDetails);
+
+                    if (self::$connectionAttempts >= $maxAttempts) {
+                        throw new Exception('فشل في الاتصال بقاعدة البيانات بعد ' . $maxAttempts . ' محاولات: ' . self::$connection->connect_error);
+                    }
+
+                    // انتظار قبل المحاولة التالية
+                    usleep($retryDelay);
+                    continue;
+                }
+
+                // تعيين charset
+                if (defined('DB_CHARSET')) {
+                    self::$connection->set_charset(DB_CHARSET);
+                } else {
+                    self::$connection->set_charset('utf8mb4');
+                }
+
+                self::$lastConnectionTime = time();
 
                 // إنشاء الجداول الأساسية إذا لم تكن موجودة
                 self::createBasicTables();
 
-            } catch (Exception $e) {
-                // Log the error for debugging
-                Logger::error('فشل الاتصال بقاعدة البيانات', [
-                    'error' => $e->getMessage(),
+                // تسجيل النجاح
+                Logger::info('تم الاتصال بقاعدة البيانات بنجاح', [
                     'host' => DB_HOST,
                     'database' => DB_NAME,
-                    'user' => DB_USER
+                    'attempt' => self::$connectionAttempts
                 ]);
 
-                // Re-throw the exception instead of showing HTML error
-                throw $e;
+                break;
+
+            } catch (Exception $e) {
+                if (self::$connectionAttempts >= $maxAttempts) {
+                    Logger::error('فشل الاتصال النهائي بقاعدة البيانات', [
+                        'error' => $e->getMessage(),
+                        'host' => DB_HOST,
+                        'database' => DB_NAME,
+                        'user' => DB_USER,
+                        'attempts' => self::$connectionAttempts
+                    ]);
+                    throw $e;
+                }
+
+                // انتظار قبل المحاولة التالية
+                usleep($retryDelay);
             }
         }
+    }
 
-        return self::$connection;
+    private static function isConnectionAlive() {
+        if (self::$connection === null) return false;
+
+        try {
+            // اختبار الاتصال
+            return self::$connection->ping();
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    private static function disconnect() {
+        if (self::$connection !== null) {
+            self::$connection->close();
+            self::$connection = null;
+        }
     }
 
     /**
@@ -56,15 +131,23 @@ class Database {
     public static function testConnection() {
         try {
             $conn = self::connect();
-            
+
             if ($conn instanceof mysqli) {
+                // اختبار ping
                 if ($conn->ping()) {
-                    return ['success' => true, 'message' => 'الاتصال ناجح'];
+                    // اختبار استعلام بسيط
+                    $result = $conn->query("SELECT 1");
+                    if ($result) {
+                        $result->free();
+                        return ['success' => true, 'message' => 'الاتصال ناجح وقاعدة البيانات متاحة'];
+                    } else {
+                        return ['success' => false, 'error' => 'فشل في تنفيذ الاستعلام البسيط'];
+                    }
                 } else {
                     return ['success' => false, 'error' => 'فشل في ping قاعدة البيانات'];
                 }
             }
-            
+
             return ['success' => false, 'error' => 'نوع اتصال غير معروف'];
         } catch (Exception $e) {
             return ['success' => false, 'error' => $e->getMessage()];
@@ -194,46 +277,88 @@ class Database {
     
     public static function query($sql, $params = []) {
         $conn = self::connect();
+        $startTime = microtime(true);
 
-        if (empty($params)) {
-            $result = $conn->query($sql);
-            if (!$result) {
-                throw new Exception('خطأ في الاستعلام: ' . $conn->error);
-            }
-            return $result;
-        }
-
-        $stmt = $conn->prepare($sql);
-        if (!$stmt) {
-            throw new Exception('خطأ في تحضير الاستعلام: ' . $conn->error);
-        }
-
-        if (!empty($params)) {
-            $types = '';
-            $values = [];
-
-            foreach ($params as $param) {
-                if (is_int($param)) {
-                    $types .= 'i';
-                } elseif (is_double($param)) {
-                    $types .= 'd';
-                } else {
-                    $types .= 's';
+        try {
+            if (empty($params)) {
+                $result = $conn->query($sql);
+                if (!$result) {
+                    $error = 'خطأ في الاستعلام: ' . $conn->error;
+                    Logger::error('Database query failed', [
+                        'sql' => substr($sql, 0, 500),
+                        'error' => $conn->error,
+                        'errno' => $conn->errno
+                    ]);
+                    throw new Exception($error);
                 }
-                $values[] = $param;
+                return $result;
             }
 
-            $stmt->bind_param($types, ...$values);
+            $stmt = $conn->prepare($sql);
+            if (!$stmt) {
+                $error = 'خطأ في تحضير الاستعلام: ' . $conn->error;
+                Logger::error('Database prepare failed', [
+                    'sql' => substr($sql, 0, 500),
+                    'error' => $conn->error,
+                    'errno' => $conn->errno
+                ]);
+                throw new Exception($error);
+            }
+
+            if (!empty($params)) {
+                $types = '';
+                $values = [];
+
+                foreach ($params as $param) {
+                    if (is_int($param)) {
+                        $types .= 'i';
+                    } elseif (is_double($param)) {
+                        $types .= 'd';
+                    } else {
+                        $types .= 's';
+                    }
+                    $values[] = $param;
+                }
+
+                $stmt->bind_param($types, ...$values);
+            }
+
+            if (!$stmt->execute()) {
+                $error = 'خطأ في تنفيذ الاستعلام: ' . $stmt->error;
+                Logger::error('Database execute failed', [
+                    'sql' => substr($sql, 0, 500),
+                    'error' => $stmt->error,
+                    'errno' => $stmt->errno,
+                    'params' => $params
+                ]);
+                throw new Exception($error);
+            }
+
+            $result = $stmt->get_result();
+            $stmt->close();
+
+            // Log slow queries (over 1 second)
+            $executionTime = microtime(true) - $startTime;
+            if ($executionTime > 1.0) {
+                Logger::warning('Slow database query detected', [
+                    'execution_time' => round($executionTime, 3),
+                    'sql' => substr($sql, 0, 200),
+                    'params' => $params
+                ]);
+            }
+
+            return $result;
+
+        } catch (Exception $e) {
+            // Log the full query for debugging
+            Logger::error('Database operation failed', [
+                'sql' => substr($sql, 0, 500),
+                'params' => $params,
+                'execution_time' => round(microtime(true) - $startTime, 3),
+                'error' => $e->getMessage()
+            ]);
+            throw $e;
         }
-
-        if (!$stmt->execute()) {
-            throw new Exception('خطأ في تنفيذ الاستعلام: ' . $stmt->error);
-        }
-
-        $result = $stmt->get_result();
-        $stmt->close();
-
-        return $result;
     }
     
     public static function fetchAll($sql, $params = []) {
