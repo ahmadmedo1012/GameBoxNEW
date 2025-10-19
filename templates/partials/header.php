@@ -99,8 +99,6 @@ Auth::startSession();
     <link rel="stylesheet" href="<?php echo asset_url('assets/css/site.css'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/css/site.css'); ?>">
 
     <?php if (basename($_SERVER['PHP_SELF']) === 'catalog.php'): ?>
-    <!-- Catalog-specific styles -->
-    <link rel="stylesheet" href="<?php echo asset_url('assets/css/catalog.css'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/css/catalog.css'); ?>">
     <!-- Catalog JavaScript -->
     <script src="<?php echo asset_url('assets/js/catalog.js'); ?>?v=<?php echo filemtime(BASE_PATH . '/assets/js/catalog.js'); ?>" defer></script>
     <?php endif; ?>

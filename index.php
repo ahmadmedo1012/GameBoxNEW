@@ -1,16 +1,45 @@
 <?php
+// Performance monitoring start
+$pageLoadStart = microtime(true);
+
+// Load core dependencies
 require_once __DIR__ . '/config/config.php';
 require_once BASE_PATH . '/src/Utils/auth.php';
+require_once BASE_PATH . '/src/Utils/Cache.php';
 
-// تشغيل Migrations تلقائياً
+// Auto-run migrations (if needed)
 require_once BASE_PATH . '/database/run_migrations.php';
 Migrations::run();
 
+// Start session and get current user
 Auth::startSession();
 $currentUser = Auth::currentUser() ?? null;
 
+// Cache key for homepage stats
+$cacheKey = 'homepage_stats';
+$cacheTime = 300; // 5 minutes
+
+// Get cached stats or generate fresh
+$stats = Cache::remember($cacheKey, function() {
+    try {
+        $totalOrders = (int)Database::fetchColumn("SELECT COUNT(*) FROM orders", []) ?? 0;
+        $totalUsers = (int)Database::fetchColumn("SELECT COUNT(*) FROM users", []) ?? 0;
+        $completedOrders = (int)Database::fetchColumn("SELECT COUNT(*) FROM orders WHERE status IN ('completed', 'partial')", []) ?? 0;
+        $totalServices = (int)Database::fetchColumn("SELECT COUNT(*) FROM services_cache WHERE is_active = 1", []) ?? 0;
+        $pendingOrders = (int)Database::fetchColumn("SELECT COUNT(*) FROM orders WHERE status = 'pending'", []) ?? 0;
+        $processingOrders = (int)Database::fetchColumn("SELECT COUNT(*) FROM orders WHERE status = 'processing'", []) ?? 0;
+        
+        return compact('totalOrders', 'totalUsers', 'completedOrders', 'totalServices', 'pendingOrders', 'processingOrders');
+    } catch (Exception $e) {
+        error_log('Homepage stats error: ' . $e->getMessage());
+        return ['totalOrders' => 0, 'totalUsers' => 0, 'completedOrders' => 0, 'totalServices' => 0, 'pendingOrders' => 0, 'processingOrders' => 0];
+    }
+}, $cacheTime);
+
+extract($stats);
+
 // SEO Optimization
-$pageTitle = 'الصفحة الرئيسية';
+$pageTitle = 'الصفحة الرئيسية - GameBox';
 $pageDescription = 'GameBox - منصة احترافية لخدمات التواصل الاجتماعي والألعاب في ليبيا | متابعين، إعجابات، مشاهدات، عملات ألعاب بأفضل الأسعار';
 $pageKeywords = 'شراء متابعين, متابعين انستقرام, متابعين تيك توك, لايكات فيسبوك, مشاهدات يوتيوب, خدمات سوشيال ميديا ليبيا, عملات ألعاب, UC PUBG, فري فاير';
 $pageCanonical = APP_URL . '/';
